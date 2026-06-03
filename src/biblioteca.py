@@ -85,3 +85,8 @@ class Biblioteca:
         libro.disponible = True
         self.logs.append(f"Usuario {usuario.nombre} ha devuelto Libro {libro.titulo}")
         return True
+
+    def operar(self, accion, datos):
+        if accion == "prestar":
+            return self.prestar_libro(datos.get("libro_id"), datos.get("usuario_id"))
+        return False
