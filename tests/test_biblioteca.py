@@ -28,3 +28,15 @@ class TestBibliotecaSistema(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def prestar_libro(self, libro_id, usuario_id):
+        libro = self.get_libro(libro_id)
+        usuario = self.get_usuario(usuario_id)
+        if not libro or not usuario:
+            return False
+        if not libro.disponible or not usuario.habilitado:
+            return False
+        libro.disponible = False
+        self.logs.append(f"Usuario {usuario.nombre} ha prestado Libro {libro.titulo}")
+        return True
