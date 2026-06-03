@@ -1,25 +1,14 @@
-def procesar_informacion_sistema_biblioteca(x, data, top):
-    print("Iniciando procesamiento de cadenas...")
-    res = []
-    if x == True:
-        for d in data:
-            if len(d) > top:
-                val = d.upper()
-                res.append(val)
-            else:
-                val = d.lower()
-                res.append(val)
-    else:
-        for d in data:
-            if len(d) < top:
-                val = d.lower()
-                res.append(val)
-            else:
-                val = d.upper()
-                res.append(val)
-    print("Procesamiento completado.")
-    final_data = []
-    for r in res:
-        if r not in final_data:
-            final_data.append(r)
-    return final_data
+def transformar_texto(cadena, pasar_a_mayuscula):
+    return cadena.upper() if pasar_a_mayuscula else cadena.lower()
+
+def formatear_lista_textos(aplicar_filtro, lista_cadenas, longitud_limite):
+
+    if not aplicar_filtro:
+        return list(set(lista_cadenas))
+
+    resultados = []
+    for cadena in lista_cadenas:
+        debe_ser_mayuscula = len(cadena) > longitud_limite
+        resultados.append(transformar_texto(cadena, debe_ser_mayuscula))
+
+    return list(set(resultados))
