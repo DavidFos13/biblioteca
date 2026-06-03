@@ -7,7 +7,6 @@ class Biblioteca:
         self.usuarios = []
         self.logs = []
 
-    # --- CRUD LIBROS ---
     def add_libro(self, libro):
         self.libros.append(libro)
 
