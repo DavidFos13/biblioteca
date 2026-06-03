@@ -65,3 +65,12 @@ class Biblioteca:
 
     def buscar_usuario_por_nombre(self, nombre):
         return [u for u in self.usuarios if nombre.lower() in u.nombre.lower()]
+
+    def devolver_libro(self, libro_id, usuario_id):
+        libro = self.get_libro(libro_id)
+        usuario = self.get_usuario(usuario_id)
+        if not libro or not usuario:
+            return False
+        libro.disponible = True
+        self.logs.append(f"Usuario {usuario.nombre} ha devuelto Libro {libro.titulo}")
+        return True
