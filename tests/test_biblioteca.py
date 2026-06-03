@@ -40,3 +40,21 @@ if __name__ == "__main__":
         libro.disponible = False
         self.logs.append(f"Usuario {usuario.nombre} ha prestado Libro {libro.titulo}")
         return True
+
+
+    def test_error_prestamo_libro_no_disponible(self):
+        self.biblioteca.prestar_libro(1, 1)
+        resultado = self.biblioteca.prestar_libro(1, 1)
+        self.assertFalse(resultado)
+
+
+    def test_error_prestamo_usuario_deshabilitado(self):
+        self.biblioteca.deshabilita_usuario(1)
+        resultado = self.biblioteca.prestar_libro(1, 1)
+        self.assertFalse(resultado)
+
+
+    def test_registro_de_logs_operacionales(self):
+        self.biblioteca.prestar_libro(1, 1)
+        self.assertEqual(len(self.biblioteca.logs), 1)
+        self.assertIn("ha prestado Libro", self.biblioteca.logs[0])
