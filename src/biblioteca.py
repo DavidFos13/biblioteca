@@ -89,4 +89,7 @@ class Biblioteca:
     def operar(self, accion, datos):
         if accion == "prestar":
             return self.prestar_libro(datos.get("libro_id"), datos.get("usuario_id"))
+        elif accion == "devolver":
+            return self.devolver_libro(datos.get("libro_id"), datos.get("usuario_id"))
         return False
+    
